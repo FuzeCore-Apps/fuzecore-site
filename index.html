@@ -1,50 +1,200 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W47QFPFT"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Fuzecore - Mobilalkalmazás fejlesztés, Android alkalmazások és ügyfélszolgálat.">
-    <title>Fuzecore Apps</title>
-    <style>
-        body { font-family: Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; background-color: #f9f9f9; color: #333; }
-        header { text-align: center; margin-bottom: 40px; }
-        h1 { color: #111; }
-        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
-        a { color: #0066cc; text-decoration: underline; }
-        a:hover { text-decoration: underline; }
-        footer { text-align: center; margin-top: 40px; font-size: 0.9em; color: #666; }
-    </style>
-    </head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FuzeCore – Modern alkalmazások Windows és Android platformokra." />
+  <title>FuzeCore</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0284c7;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #38bdf8;
+        --badge-bg: #0c4a6e;
+        --badge-text: #7dd3fc;
+      }
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.25rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 999px;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+    }
+    .lead {
+      margin: 0 0 1.5rem 0;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 640px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background-color: var(--bg);
+    }
+    .btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    @media (prefers-color-scheme: dark) {
+      .btn-primary {
+        color: #0f172a;
+      }
+    }
+    .btn:hover {
+      opacity: 0.92;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.5rem 0;
+      font-size: 1.1rem;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    footer {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem 2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
 <body>
-
+  <div class="container">
+    <!-- Main landing page for FuzeCore -->
     <header>
-        <h1>Fuzecore</h1>
-        <p>Mobilalkalmazás fejlesztés</p>
+      <div class="brand-row">
+        <h1>FuzeCore</h1>
+        <span class="badge">Windows &middot; Android</span>
+      </div>
+      <p class="lead">
+        Letisztult, megbízható és gyors alkalmazások fejlesztése asztali és mobil környezetre.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:support@fuzecore.net">Kapcsolatfelvétel</a>
+        <a class="btn" href="https://github.com/OfficialFuzeCore" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </header>
 
-    <main>
-        <section class="card">
-            <h2>Alkalmazások</h2>
-            <p>Hamarosan érkeznek az első Android alkalmazásaim a Google Play Áruházba!</p>
-        </section>
-
-        <section class="card">
-            <h2>Ügyfélszolgálat & Kapcsolat (Support)</h2>
-            <p>Ha kérdésed, észrevételed vagy technikai problémád van az alkalmazásokkal kapcsolatban, írj nekünk:</p>
-            <p><strong>E-mail:</strong> <a href="mailto:support@fuzecore.net">support@fuzecore.net</a></p>
-        </section>
-    </main>
+    <section class="grid" aria-label="Kiemelt területek">
+      <div class="card">
+        <h2>Alkalmazások</h2>
+        <p>
+          Hamarosan érkező Windows és Android eszközeink a mindennapi hatékonyságot és az átlátható működést helyezik előtérbe.
+        </p>
+      </div>
+      <div class="card">
+        <h2>Adatvédelem elsőként</h2>
+        <p>
+          Alkalmazásaink helyi működésre épülnek, felesleges adatgyűjtés és kötelező regisztráció nélkül.
+        </p>
+      </div>
+      <div class="card">
+        <h2>Támogatás</h2>
+        <p>
+          Kérdése vagy visszajelzése van? Írjon közvetlenül a <a href="mailto:support@fuzecore.net" style="color: var(--accent); text-decoration: none;">support@fuzecore.net</a> címre.
+        </p>
+      </div>
+    </section>
 
     <footer>
-        <p>&copy; 2026 Fuzecore. Minden jog fenntartva. | <a href="privacy.html">Adatvédelmi Nyilatkozat</a></p>
+      <div>&copy; 2026 FuzeCore &middot; <a href="mailto:support@fuzecore.net">support@fuzecore.net</a></div>
+      <div>
+        <a href="/privacy.html">Adatvédelmi tájékoztató</a> &middot;
+        <a href="/terms.html">Felhasználási feltételek</a>
+      </div>
     </footer>
-
+  </div>
 </body>
 </html>
